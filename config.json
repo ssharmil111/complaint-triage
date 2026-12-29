@@ -1,0 +1,16 @@
+{
+  "classes": {
+    "Credit reporting or other personal consumer reports": "credit_reporting",
+    "Debt collection": "debt_collection",
+    "Checking or savings account": "bank_account",
+    "Credit card": "credit_card",
+    "Mortgage": "mortgage",
+    "Student loan": "student_loan"
+  },
+  "max_per_class": 2000,
+  "min_chars": 50,
+  "max_chars": 5000,
+  "test_size": 0.2,
+  "seed": 42,
+  "gate": {"min_macro_f1": 0.80, "min_class_recall": 0.70}
+}

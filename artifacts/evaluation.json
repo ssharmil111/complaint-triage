@@ -1,0 +1,77 @@
+{
+  "accuracy": 0.8557347670250897,
+  "macro_f1": 0.8608326808792741,
+  "min_class_recall": 0.7786458333333334,
+  "class_recall": {
+    "bank_account": 0.8692493946731235,
+    "credit_card": 0.829683698296837,
+    "credit_reporting": 0.839622641509434,
+    "debt_collection": 0.7786458333333334,
+    "mortgage": 0.93646408839779,
+    "student_loan": 0.907563025210084
+  },
+  "confusion_matrix": {
+    "labels": [
+      "bank_account",
+      "credit_card",
+      "credit_reporting",
+      "debt_collection",
+      "mortgage",
+      "student_loan"
+    ],
+    "rows": [
+      [
+        359,
+        34,
+        6,
+        8,
+        5,
+        1
+      ],
+      [
+        33,
+        341,
+        17,
+        15,
+        4,
+        1
+      ],
+      [
+        5,
+        18,
+        356,
+        33,
+        7,
+        5
+      ],
+      [
+        6,
+        17,
+        44,
+        299,
+        12,
+        6
+      ],
+      [
+        8,
+        4,
+        7,
+        1,
+        339,
+        3
+      ],
+      [
+        6,
+        2,
+        3,
+        6,
+        5,
+        216
+      ]
+    ]
+  },
+  "gate": {
+    "passed": true,
+    "reasons": []
+  }
+}
