@@ -1,0 +1,5 @@
+[
+  {"expected": "credit_card", "text": "I was charged a late fee on my credit card although I paid the full statement balance before the due date. The card issuer refuses to refund the fee and the interest."},
+  {"expected": "mortgage", "text": "My mortgage servicer did not pay my property taxes from the escrow account and is now asking me to cover the shortage on my home loan."},
+  {"expected": "student_loan", "text": "My student loan servicer placed my loans in forbearance without asking me, and my income driven repayment application has not been processed."}
+]
