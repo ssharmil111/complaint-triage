@@ -1,0 +1,23 @@
+(.venv) PS D:\The_Apparent_D\DSnAI\3rd Semester\Deep Learning\Asssignment\complaint-triage> python aws/pipeline.py
+Started complaint-triage-pipeline kbmnddp4twep on ml.t3.large
+05:11:15 Prepare      Executing 
+05:16:06 Prepare      Succeeded 
+05:16:06 Train        Executing 
+05:21:12 Train        Succeeded 
+05:21:12 Evaluate     Executing 
+05:26:18 Evaluate     Succeeded 
+05:26:18 Gate         Succeeded True
+05:26:18 Register     Succeeded 
+RESULT: Succeeded
+(.venv) PS D:\The_Apparent_D\DSnAI\3rd Semester\Deep Learning\Asssignment\complaint-triage> python aws/pipeline.py --shuffle-labels
+Started complaint-triage-pipeline hpx9slmaaem6 on ml.t3.large
+05:29:26 Prepare      Executing 
+05:34:17 Prepare      Succeeded 
+05:34:17 Train        Executing 
+05:39:23 Train        Succeeded 
+05:39:23 Evaluate     Executing 
+05:44:30 Evaluate     Succeeded 
+05:44:30 Gate         Succeeded False
+05:44:30 RejectModel  Failed Gate rejected the model. Need macro F1 >= 0.8 and every class recall >= 0.7
+Step failure: One or multiple steps failed.
+RESULT: Failed

@@ -36,6 +36,8 @@ if __name__ == "__main__":
     p.add_argument("--test", default="data/test.csv")
     p.add_argument("--report", default="artifacts/evaluation.json")
     p.add_argument("--config", default="config.json")
+    p.add_argument("--report-only", action="store_true",
+                   help="always exit 0; in SageMaker the pipeline's gate step decides")
     a = p.parse_args()
     m = evaluate(joblib.load(a.model), pd.read_csv(a.test))
     reasons = gate(m, json.loads(Path(a.config).read_text())["gate"])
@@ -43,4 +45,4 @@ if __name__ == "__main__":
     Path(a.report).write_text(json.dumps(m, indent=2))
     print(json.dumps(m, indent=2))
     print("GATE:", "REJECTED - " + "; ".join(reasons) if reasons else "PASSED")
-    sys.exit(bool(reasons))
+    sys.exit(bool(reasons) and not a.report_only)
