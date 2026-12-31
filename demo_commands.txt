@@ -1,0 +1,16 @@
+python aws/approve.py
+
+python aws/invoke.py "My mortgage servicer lost my payment"
+
+(auth error)
+python aws/invoke.py "My mortgage servicer lost my payment" --unsigned
+
+python -m service.triage --sample 1
+
+(prompt injection)
+python -m service.triage --sample 4
+
+(abusive content)
+python -m service.triage --sample 1 --simulate unsafe-output 
+
+python -m service.triage --sample 1 --simulate bedrock-down
