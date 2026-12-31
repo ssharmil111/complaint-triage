@@ -64,8 +64,4 @@ Entering an earlier approved version number performs a rollback through the same
 - No AWS keys are stored in the repository or in GitHub. `aws_outputs.json` and the data are ignored by Git.
 - Errors are reported by type only, so messages cannot expose account or customer details.
 
-## Known limits
 
-- The SageMaker role uses a broad AWS managed policy, which should be narrowed for production.
-- The service has no user interface, queue or monitoring.
-- The training data is from the US and the test set is roughly balanced, so live results will differ.

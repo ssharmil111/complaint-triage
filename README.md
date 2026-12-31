@@ -19,7 +19,7 @@ python -m pytest tests
 Classes, sample sizes and gate limits are in `config.json`.
 The test set is close to balanced. Live complaints are mostly credit reporting, so live accuracy will differ.
 
-## Stage 4: SageMaker pipeline
+## SageMaker pipeline
 
 ```
 python aws/IAC/setup_aws.py --input <path to CSV>   # role, private bucket, model registry group
@@ -31,7 +31,7 @@ python aws/approve.py --version 1 --approve --note "Passed gate, reviewed metric
 
 All jobs run in AWS's scikit-learn 1.2 container, so scores differ slightly from a local run on newer versions.
 
-## Stage 5: deployment with GitHub Actions
+## Deployment with GitHub Actions
 
 One-time setup, which creates a role only the `main` branch of this repository can use. No AWS keys are stored in GitHub.
 
@@ -54,7 +54,7 @@ python aws/invoke.py "My mortgage servicer lost my payment" --unsigned
 3. The run's summary must show PASS for every check, including that the endpoint serves the chosen version.
 4. Mark the bad version as rejected so it cannot be redeployed: `python aws/approve.py --version <bad> --reject --note "<reason>"`.
 
-## Stage 6: safe use of the foundation model (Amazon Bedrock)
+## Safe use of the foundation model (Amazon Bedrock)
 
 ```
 python aws/IAC/setup_guardrails.py                              # one-time setup of two guardrails
