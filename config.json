@@ -12,5 +12,25 @@
   "max_chars": 5000,
   "test_size": 0.2,
   "seed": 42,
-  "gate": {"min_macro_f1": 0.80, "min_class_recall": 0.70}
+  "gate": {
+    "min_macro_f1": 0.8,
+    "min_class_recall": 0.7
+  },
+  "service": {
+    "region": "ap-south-1",
+    "endpoint": "complaint-triage",
+    "fm_model_id": "apac.amazon.nova-lite-v1:0",
+    "min_confidence": 0.6,
+    "min_chars_for_summary": 200,
+    "max_chars": 5000,
+    "fm_timeout_seconds": 20,
+    "teams": {
+      "credit_reporting": "Credit Bureau Disputes",
+      "debt_collection": "Collections Review",
+      "bank_account": "Deposit Accounts",
+      "credit_card": "Card Services",
+      "mortgage": "Home Loans",
+      "student_loan": "Student Lending"
+    }
+  }
 }

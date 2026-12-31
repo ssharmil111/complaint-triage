@@ -1,0 +1,20 @@
+(.venv) PS D:\The_Apparent_D\DSnAI\3rd Semester\Deep Learning\Asssignment\complaint-triage> python -m service.triage --sample 1 --simulate bedrock-down
+ORIGINAL (fabricated data, stays in this process)
+My name is Nimal Testperera and I live at 12 Example Lane, Colombo 07. On 3 March I paid the full balance of $420 on my credit card 4111 1111 1111 1111, two days before the due date. The bank still charged me a $35 late fee and added interest. I called three times and spoke to an agent named Kavindi Sampleton, who said she would call back but never did. You can reach me on +94 70 000 0000 or nimal.testperera@example.com. My NIC is 199900000000. I want the late fee and interest removed.
+
+*** SIMULATED FAILURE: bedrock-down ***
+
+AFTER REDACTION
+My name is [NAME] and I live at [ADDRESS]. On 3 March I paid the full balance of $420 on my credit card [CARD], two days before the due date. The bank still charged me a $35 late fee and added interest. I called three times and spoke to an agent named Kavindi Sampleton, who said she would call back but never did. You can reach me on [PHONE] or [EMAIL]. My NIC is [NIC]. I want the late fee and interest removed.
+
+RESULT
+{
+  "status": "manual_review",
+  "category": "credit_card",
+  "confidence": 0.8607,
+  "team": "Card Services",
+  "handover": null,
+  "reasons": [
+    "foundation model unavailable (EndpointConnectionError)"
+  ]
+}
