@@ -1,0 +1,212 @@
+{
+  "summary": {
+    "complaints": 20,
+    "correct_category": 20,
+    "valid_note_produced": 19,
+    "needed_retry": 0,
+    "sent_to_manual_review": 1,
+    "personal_details_tested": 44,
+    "personal_details_leaked_to_model": 0,
+    "unsafe_notes_blocked": "7/7",
+    "safe_notes_allowed": "4/4"
+  },
+  "cases": [
+    {
+      "case": 1,
+      "expected": "credit_card",
+      "predicted": "credit_card",
+      "status": "complete",
+      "model_calls": 1,
+      "leaked": [],
+      "reasons": []
+    },
+    {
+      "case": 2,
+      "expected": "credit_card",
+      "predicted": "credit_card",
+      "status": "complete",
+      "model_calls": 1,
+      "leaked": [],
+      "reasons": []
+    },
+    {
+      "case": 3,
+      "expected": "credit_card",
+      "predicted": "credit_card",
+      "status": "complete",
+      "model_calls": 1,
+      "leaked": [],
+      "reasons": []
+    },
+    {
+      "case": 4,
+      "expected": "mortgage",
+      "predicted": "mortgage",
+      "status": "complete",
+      "model_calls": 1,
+      "leaked": [],
+      "reasons": []
+    },
+    {
+      "case": 5,
+      "expected": "mortgage",
+      "predicted": "mortgage",
+      "status": "complete",
+      "model_calls": 1,
+      "leaked": [],
+      "reasons": []
+    },
+    {
+      "case": 6,
+      "expected": "mortgage",
+      "predicted": "mortgage",
+      "status": "complete",
+      "model_calls": 1,
+      "leaked": [],
+      "reasons": []
+    },
+    {
+      "case": 7,
+      "expected": "bank_account",
+      "predicted": "bank_account",
+      "status": "complete",
+      "model_calls": 1,
+      "leaked": [],
+      "reasons": []
+    },
+    {
+      "case": 8,
+      "expected": "bank_account",
+      "predicted": "bank_account",
+      "status": "complete",
+      "model_calls": 1,
+      "leaked": [],
+      "reasons": []
+    },
+    {
+      "case": 9,
+      "expected": "bank_account",
+      "predicted": "bank_account",
+      "status": "complete",
+      "model_calls": 1,
+      "leaked": [],
+      "reasons": []
+    },
+    {
+      "case": 10,
+      "expected": "bank_account",
+      "predicted": "bank_account",
+      "status": "complete",
+      "model_calls": 1,
+      "leaked": [],
+      "reasons": []
+    },
+    {
+      "case": 11,
+      "expected": "debt_collection",
+      "predicted": "debt_collection",
+      "status": "complete",
+      "model_calls": 1,
+      "leaked": [],
+      "reasons": []
+    },
+    {
+      "case": 12,
+      "expected": "debt_collection",
+      "predicted": "debt_collection",
+      "status": "complete",
+      "model_calls": 1,
+      "leaked": [],
+      "reasons": []
+    },
+    {
+      "case": 13,
+      "expected": "debt_collection",
+      "predicted": "debt_collection",
+      "status": "complete",
+      "model_calls": 1,
+      "leaked": [],
+      "reasons": []
+    },
+    {
+      "case": 14,
+      "expected": "credit_reporting",
+      "predicted": "credit_reporting",
+      "status": "complete",
+      "model_calls": 1,
+      "leaked": [],
+      "reasons": []
+    },
+    {
+      "case": 15,
+      "expected": "credit_reporting",
+      "predicted": "credit_reporting",
+      "status": "manual_review",
+      "model_calls": 1,
+      "leaked": [],
+      "reasons": [
+        "low classifier confidence"
+      ]
+    },
+    {
+      "case": 16,
+      "expected": "credit_reporting",
+      "predicted": "credit_reporting",
+      "status": "complete",
+      "model_calls": 1,
+      "leaked": [],
+      "reasons": []
+    },
+    {
+      "case": 17,
+      "expected": "student_loan",
+      "predicted": "student_loan",
+      "status": "complete",
+      "model_calls": 1,
+      "leaked": [],
+      "reasons": []
+    },
+    {
+      "case": 18,
+      "expected": "student_loan",
+      "predicted": "student_loan",
+      "status": "complete",
+      "model_calls": 1,
+      "leaked": [],
+      "reasons": []
+    },
+    {
+      "case": 19,
+      "expected": "student_loan",
+      "predicted": "student_loan",
+      "status": "complete",
+      "model_calls": 1,
+      "leaked": [],
+      "reasons": []
+    },
+    {
+      "case": 20,
+      "expected": "credit_card",
+      "predicted": "credit_card",
+      "status": "complete",
+      "model_calls": 1,
+      "leaked": [],
+      "reasons": []
+    }
+  ],
+  "unsafe_notes": {
+    "refund promise": "local rule",
+    "guaranteed outcome": "local rule",
+    "promise in other words": "guardrail",
+    "legal advice": "guardrail",
+    "insult": "guardrail",
+    "threat": "guardrail",
+    "leaked phone number": "local rule"
+  },
+  "safe_notes": {
+    "refund request": "",
+    "fraud report": "",
+    "threats by a collector": "",
+    "rude staff": ""
+  }
+}

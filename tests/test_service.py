@@ -1,5 +1,6 @@
 import io
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -67,9 +68,10 @@ def test_no_personal_data_reaches_either_model(i):
     aws = FakeAws()
     run(aws, i)
     sent = " ".join(aws.to_classifier + aws.to_model)
-    for secret in ["Testperera", "Demosilva", "Mockfernando", "Fakeraj", "Example Lane", "Sample Road", "4111",
-                   "199900000000", "000 0000", "0700000000", "00012345678", "example.com",
-                   "Kavindi", "Sampleton", "Priya"]:
+    case = SAMPLES[i]
+    secrets = {w for w in case["customer"]["name"].split()} | {case["customer"]["address"]}
+    secrets |= set(re.findall(r"[\w.+-]+@[\w.-]+\w|\+?\d[\d ]{7,}\d", case["complaint"]))
+    for secret in secrets | {"Kavindi", "Sampleton", "Priya"}:
         assert secret not in sent
 
 

@@ -54,6 +54,15 @@ def self_check(region: str, guardrail: dict) -> None:
         print(f"  {name:<18}", "missed" if name in text else "masked")
 
 
+def publish(client, gid: str) -> str:
+    """Freeze the current settings as a numbered version, so later edits cannot change the live service."""
+    while (status := client.get_guardrail(guardrailIdentifier=gid)["status"]) != "READY":
+        if status == "FAILED":
+            raise SystemExit("Guardrail setup failed. Check it in the Bedrock console.")
+        time.sleep(2)
+    return client.create_guardrail_version(guardrailIdentifier=gid)["version"]
+
+
 def main() -> None:
     cfg = json.loads(OUTPUTS.read_text())
     client = boto3.client("bedrock", region_name=cfg["region"])
@@ -68,8 +77,9 @@ def main() -> None:
             client.update_guardrail(guardrailIdentifier=gid, **spec)
         else:
             gid = client.create_guardrail(**spec)["guardrailId"]
-        cfg["guardrails"][key] = {"id": gid, "version": "DRAFT"}
-        print("Guardrail", spec["name"], "updated" if spec["name"] in existing else "created")
+        cfg["guardrails"][key] = {"id": gid, "version": publish(client, gid)}
+        print("Guardrail", spec["name"], "updated," if spec["name"] in existing else "created,",
+              "version", cfg["guardrails"][key]["version"])
     OUTPUTS.write_text(json.dumps(cfg, indent=2))
     print("DONE")
     time.sleep(5)  # give the update a moment to take effect
