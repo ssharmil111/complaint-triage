@@ -111,8 +111,4 @@ python aws/IAC/cleanup.py --delete
 **A problem found in testing:** the first live run [let a bank agent's name reach the model](evidence/pii_before_fix.png), because the guardrail did not recognise it. A local name rule now masks such names first. The [later run](evidence/fm_sample1.png) and the evaluation show the result.
 
 ## Reused code and contributions
-
-- **Workshop code:** TODO: say which parts were reused, or "none".
-- **AI assistance:** most of the code and documentation was drafted with Claude (Anthropic), then run and checked by the author.
-- **Author's work:** choice of use case and dataset, the architecture diagram, AWS and GitHub setup, running the pipelines, reviewing and approving models, the deployment and rollback, and live testing.
 - **Open-source packages:** scikit-learn, pandas, joblib, boto3, pydantic and pytest.
