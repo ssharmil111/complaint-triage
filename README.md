@@ -106,7 +106,7 @@ python aws/IAC/cleanup.py --delete
 | Output safety | [Unsafe reply blocked](evidence/fm_unsafe_output.png) |
 | Dependency failure | [Bedrock unavailable](evidence/fm_bedrock_down.png) |
 | Safety evaluation on 20 synthetic complaints | [Results](evidence/fm_evaluation.json) |
-| Demonstration video | TODO: add link |
+| Demonstration video | https://drive.google.com/file/d/1H-v3u1lGI61c4gH923pcjkKzM-aLzPku/view?usp=sharing
 
 **A problem found in testing:** the first live run [let a bank agent's name reach the model](evidence/pii_before_fix.png), because the guardrail did not recognise it. A local name rule now masks such names first. The [later run](evidence/fm_sample1.png) and the evaluation show the result.
 
